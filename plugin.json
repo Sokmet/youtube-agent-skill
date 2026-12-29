@@ -1,0 +1,32 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "youtube-agent",
+  "displayName": "YouTube Agent",
+  "version": "1.0.0",
+  "description": "Eleven skills and six Python tools to run a YouTube channel: hook scoring, title and thumbnail linting, transcript EDLs, retention analysis, Shorts, and SEO.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Write a YouTube script and score 5 hook options for my next video idea",
+    "Lint 10 title and thumbnail pairings for high CTR without clickbait",
+    "Audit my YouTube channel's recent titles, hooks, and upload rhythm"
+  ],
+  "author": {
+    "name": "Sokmet",
+    "url": "https://github.com/Sokmet"
+  },
+  "homepage": "https://github.com/Sokmet/youtube-agent-skill#readme",
+  "repository": "https://github.com/Sokmet/youtube-agent-skill",
+  "license": "MIT",
+  "keywords": [
+    "youtube",
+    "shorts",
+    "retention",
+    "thumbnails",
+    "titles",
+    "content",
+    "video",
+    "seo",
+    "creator",
+    "scripting"
+  ]
+}
