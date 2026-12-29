@@ -1,7 +1,8 @@
 # The YouTube agent skill
 
-Eleven Claude skills that run a YouTube channel. Free, MIT, no signup, no API key, nothing to
-connect.
+Eleven agent skills and six zero-dependency Python tools that run a YouTube channel, packaged as a
+native **Google Antigravity** plugin (and Claude Code plugin). Free, MIT, no signup, no API key,
+nothing to connect.
 
 One of them writes your script off 21 hook formulas and scores the hook before you waste a take on
 it. One lints the title and the thumbnail as a single pairing, because writing them separately is
@@ -15,37 +16,63 @@ channel, not by how big the channel is.
 
 ## Install
 
+### Google Antigravity
+
+Install directly from GitHub with the Antigravity CLI:
+
+```bash
+agy plugin install https://github.com/Sokmet/youtube-agent-skill
+```
+
+Or clone, validate, and install locally:
+
+```bash
+git clone https://github.com/Sokmet/youtube-agent-skill.git
+agy plugin validate ./youtube-agent-skill
+agy plugin install ./youtube-agent-skill
+```
+
+You can also place the plugin directory manually in `.agents/plugins/youtube-agent/` (workspace) or
+`~/.gemini/config/plugins/youtube-agent/` (global). Once enabled, invoke any skill with its slash
+command (`/yt-script`, `/yt-package`, `/yt-edit`, `/yt-retention`, `/yt-viral`, `/yt-audit`, and so
+on) or ask naturally.
+
+### Claude Code
+
 Paste this into Claude:
 
 ```
-https://github.com/Jakeschincariol/youtube-agent-skill
+https://github.com/Sokmet/youtube-agent-skill
 
 Install this skill, then confirm /yt-script works.
 ```
 
-Or do it yourself, in Claude Code:
-
-```bash
-git clone https://github.com/Jakeschincariol/youtube-agent-skill.git
-cp -r youtube-agent-skill/skills/yt-* ~/.claude/skills/
-```
-
-Or as a plugin:
+Or install as a plugin in Claude Code:
 
 ```
-/plugin marketplace add Jakeschincariol/youtube-agent-skill
+/plugin marketplace add Sokmet/youtube-agent-skill
 /plugin install youtube-agent
 ```
 
-Project-local instead of global: copy the same folders into your repo's `.claude/skills/`. No Claude
-Code at all? Paste any single `SKILL.md` at the top of a chat and it runs as a mode. You lose the six
-Python tools, which is most of the point of `/yt-script`, `/yt-retention` and `/yt-edit`, but the
-rest works.
+Or copy the skill folders directly into `~/.claude/skills/` (global) or `.claude/skills/`
+(project-local):
 
-Then spend ten minutes on [`templates/voice.md`](templates/voice.md). Copy it to
-`~/.claude/youtube/voice.md` and fill it in, or send Claude three of your own videos and say "write
-my voice.md from these". Every skill reads that file. It matters more here than anywhere else,
-because you have to say the words out loud.
+```bash
+git clone https://github.com/Sokmet/youtube-agent-skill.git
+cp -r youtube-agent-skill/skills/yt-* ~/.claude/skills/
+```
+
+No agent CLI at all? Paste any single `SKILL.md` at the top of a chat and it runs as a mode. You
+lose the six Python tools, which is most of the point of `/yt-script`, `/yt-retention` and
+`/yt-edit`, but the rest works.
+
+### Set up your voice profile
+
+Spend ten minutes on [`templates/voice.md`](templates/voice.md). Copy it to
+`~/.gemini/youtube/voice.md` (Google Antigravity), `~/.claude/youtube/voice.md` (Claude Code), or
+`voice.md` in your workspace and fill it in — or send three of your own videos and say "write my
+voice.md from these". Every voice-aware skill reads that file. It matters more here than anywhere
+else, because you have to say the words out loud.
 
 ## The eleven
 
@@ -106,4 +133,4 @@ writes the line without it.
 
 ## Licence
 
-MIT. Use it, change it, ship it.
+MIT. Use it, change it, ship it. Original skill pack by [Jake Schincariol](https://github.com/Jakeschincariol/youtube-agent-skill).
